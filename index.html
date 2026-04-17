@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>ВПР по английскому языку 4 класс — Грамматический тест</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(145deg, #e9f0fc 0%, #d9e4f5 100%);
+            font-family: 'Segoe UI', 'Roboto', 'Comic Neue', 'Nunito', system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* главная карточка теста */
+        .test-container {
+            max-width: 850px;
+            width: 100%;
+            background-color: #ffffff;
+            border-radius: 48px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.15), 0 8px 18px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        /* шапка */
+        .test-header {
+            background: #2c3e66;
+            color: white;
+            padding: 28px 32px;
+            text-align: center;
+        }
+
+        .test-header h1 {
+            font-size: 1.9rem;
+            letter-spacing: -0.3px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .test-header p {
+            font-size: 1rem;
+            opacity: 0.85;
+            font-weight: 500;
+        }
+
+        .badge {
+            background: #ffc107;
+            color: #2c3e66;
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            margin-top: 12px;
+        }
+
+        /* основной блок */
+        .quiz-body {
+            padding: 30px 32px 40px;
+        }
+
+        /* прогресс */
+        .progress-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 2px solid #eef2f9;
+            padding-bottom: 12px;
+        }
+
+        .counter {
+            background: #eef2fc;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #1e2f4b;
+            font-size: 0.9rem;
+        }
+
+        .score-preview {
+            background: #d4e0f0;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #1e2f4b;
+        }
+
+        /* вопрос */
+        .question-text {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #1a2a44;
+            margin: 20px 0 20px 0;
+            line-height: 1.35;
+            background: #f8faff;
+            padding: 20px 24px;
+            border-radius: 36px;
+            border: 1px solid #e2ecff;
+        }
+
+        /* варианты ответов */
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin: 25px 0 35px;
+        }
+
+        .option {
+            background: #fefefe;
+            border: 2px solid #dce5f2;
+            border-radius: 60px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+        }
+
+        .option:hover {
+            background: #f0f5ff;
+            border-color: #8aa9d6;
+            transform: translateX(5px);
+        }
+
+        input[type="radio"] {
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border: 2px solid #5c7a9e;
+            border-radius: 50%;
+            margin-right: 18px;
+            position: relative;
+            cursor: pointer;
+            transition: 0.1s;
+            background-color: white;
+        }
+
+        input[type="radio"]:checked {
+            background-color: #2c3e66;
+            border-color: #2c3e66;
+            box-shadow: inset 0 0 0 4px white;
+        }
+
+        .option label {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #1f2f46;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        /* кнопки */
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin-top: 10px;
+        }
+
+        .btn {
+            border: none;
+            background: #eef2fc;
+            padding: 14px 24px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+            color: #1e2f4b;
+        }
+
+        .btn-primary {
+            background: #2c3e66;
+            color: white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: #1f2f4e;
+            transform: scale(0.97);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .btn-secondary {
+            background: #e2eaf9;
+            border: 1px solid #cbd9eb;
+        }
+
+        .btn-secondary:hover {
+            background: #d0ddef;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* блок результата */
+        .result-area {
+            background: #f9fbfe;
+            border-radius: 32px;
+            padding: 20px;
+            margin-top: 15px;
+        }
+
+        .result-stats {
+            background: #2c3e66;
+            color: white;
+            padding: 20px;
+            border-radius: 32px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .mistake-item {
+            background: white;
+            border-left: 8px solid #e46962;
+            margin: 15px 0;
+            padding: 14px 18px;
+            border-radius: 24px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        .mistake-question {
+            font-weight: 700;
+            color: #1f2f46;
+        }
+
+        .mistake-detail {
+            margin-top: 8px;
+            font-size: 0.9rem;
+            color: #4d5b73;
+        }
+
+        .restart-btn {
+            background: #ffb347;
+            color: #2c2b2b;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .hide {
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.75rem;
+            padding: 18px 32px 24px;
+            color: #6f7e99;
+            border-top: 1px solid #e6edf6;
+        }
+
+        @media (max-width: 600px) {
+            .quiz-body {
+                padding: 20px;
+            }
+            .question-text {
+                font-size: 1.3rem;
+                padding: 16px;
+            }
+            .option label {
+                font-size: 1rem;
+            }
+            .btn {
+                padding: 10px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="test-container" id="app">
+    <div class="test-header">
+        <h1>📋 ВПР — Английский язык</h1>
+        <p>4 класс • Грамматический тренажёр</p>
+        <div class="badge">⭐ 25 заданий | Выбери верный вариант</div>
+    </div>
+    <div class="quiz-body" id="quizBody">
+        <div class="progress-area">
+            <span class="counter" id="questionCounter">Вопрос 1 / 25</span>
+            <span class="score-preview" id="liveStatus">📌 Отвечено: 0</span>
+        </div>
+        <div class="question-text" id="questionText">
+            Загрузка...
+        </div>
+        <div class="options-list" id="optionsContainer"></div>
+        <div class="button-group">
+            <button class="btn btn-secondary" id="resetBtn">🔄 Сбросить тест</button>
+            <button class="btn btn-primary" id="nextBtn">➡ Далее</button>
+        </div>
+    </div>
+    <div id="resultBlock" class="quiz-body hide">
+        <div class="result-area"></div>
+    </div>
+    <footer>
+        📚 Грамматика: времена, местоимения, мн.число, предлоги, степени сравнения, some/any и др.
+    </footer>
+</div>
+
+<script>
+    // ---------- МАССИВ С 25 ЗАДАНИЯМИ (ВПР 4 класс) ----------
+    const QUESTIONS = [
+        { text: "Выбери правильную форму множественного числа: 'child'", options: ["childs", "children", "childes", "childrens"], correct: 1 },
+        { text: "Это моя книга. → This is _____ book.", options: ["me", "my", "I", "mine"], correct: 1 },
+        { text: "Он ходит в школу каждый день. → He _____ to school every day.", options: ["go", "going", "goes", "is go"], correct: 2 },
+        { text: "Вчера я смотрел телевизор. → I _____ TV yesterday.", options: ["watch", "watched", "watching", "am watching"], correct: 1 },
+        { text: "На следующей неделе мы пойдём в зоопарк. → We _____ to the zoo next week.", options: ["go", "will go", "went", "are go"], correct: 1 },
+        { text: "На столе пять яблок. → There _____ five apples on the table.", options: ["is", "am", "are", "be"], correct: 2 },
+        { text: "Кошка спит под креслом. → The cat is sleeping _____ the armchair.", options: ["in", "on", "under", "between"], correct: 2 },
+        { text: "Это самый большой дом в городе. → This is _____ house in the city.", options: ["big", "bigger", "the biggest", "more big"], correct: 2 },
+        { text: "В холодильнике нет яблок. → There aren't _____ apples in the fridge.", options: ["some", "any", "no", "a"], correct: 1 },
+        { text: "Моя сестра очень хорошо плавает. → My sister _____ swim very well.", options: ["can", "may", "must", "is"], correct: 0 },
+        { text: "Какой по счёту месяц январь? → January is the _____ month of the year.", options: ["one", "first", "second", "once"], correct: 1 },
+        { text: "Они были счастливы вчера. → They _____ happy yesterday.", options: ["was", "were", "are", "is"], correct: 1 },
+        { text: "Смотри! Он играет в футбол. → Look! He _____ football.", options: ["play", "plays", "is playing", "played"], correct: 2 },
+        { text: "Вчера я ходил в парк. (go) → I _____ to the park yesterday.", options: ["goed", "went", "gone", "go"], correct: 1 },
+        { text: "Я встаю в 7 часов. → I get up _____ 7 o'clock.", options: ["in", "on", "at", "of"], correct: 2 },
+        { text: "Дай мне книгу, пожалуйста. → Give _____ the book, please.", options: ["I", "my", "me", "mine"], correct: 2 },
+        { text: "Твоей сестре нравится мороженое? → _____ your sister like ice cream?", options: ["Do", "Does", "Is", "Are"], correct: 1 },
+        { text: "Он не видел этот фильм. → He _____ not see the film.", options: ["do", "does", "did", "was"], correct: 2 },
+        { text: "Это хороший ученик, а тот — лучший. → This is a good pupil, but that one is _____.", options: ["better", "best", "the best", "gooder"], correct: 0 },
+        { text: "Мышь → мыши (множественное число)", options: ["mouses", "mice", "mices", "mouse"], correct: 1 },
+        { text: "Они собираются играть в теннис. → They _____ to play tennis.", options: ["are going", "is going", "going", "will going"], correct: 0 },
+        { text: "Я езжу в школу на автобусе. → I go to school _____ bus.", options: ["by", "on", "in", "with"], correct: 0 },
+        { text: "Это книга Тома. → This is _____ book.", options: ["Toms", "Tom's", "Toms'", "of Tom"], correct: 1 },
+        { text: "В саду был один кот. → There _____ a cat in the garden.", options: ["was", "were", "is", "are"], correct: 0 },
+        { text: "Обычно она пьёт чай, но сейчас пьёт кофе. → She usually _____ tea, but now she _____ coffee.", options: ["drinks / drinks", "drinks / is drinking", "is drinking / drinks", "drink / is drinking"], correct: 1 }
+    ];
+
+    // убедимся что 25 заданий
+    console.assert(QUESTIONS.length === 25, "Должно быть 25 заданий");
+
+    // состояния
+    let currentIndex = 0;            // индекс текущего вопроса (0..24)
+    let userAnswers = new Array(QUESTIONS.length).fill(null);  // null или индекс выбранного варианта
+    let quizFinished = false;
+
+    // DOM элементы
+    const quizBody = document.getElementById('quizBody');
+    const resultBlock = document.getElementById('resultBlock');
+    const questionText = document.getElementById('questionText');
+    const optionsContainer = document.getElementById('optionsContainer');
+    const nextBtn = document.getElementById('nextBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const questionCounterSpan = document.getElementById('questionCounter');
+    const liveStatusSpan = document.getElementById('liveStatus');
+
+    // функция обновления счетчика отвеченных
+    function updateLiveStatus() {
+        const answeredCount = userAnswers.filter(a => a !== null).length;
+        liveStatusSpan.innerText = `✅ Отвечено: ${answeredCount} / ${QUESTIONS.length}`;
+    }
+
+    // рендер текущего вопроса
+    function renderCurrentQuestion() {
+        if (quizFinished) return;
+        const q = QUESTIONS[currentIndex];
+        questionText.innerText = `${currentIndex+1}. ${q.text}`;
+        // очищаем контейнер
+        optionsContainer.innerHTML = '';
+        // создаем радиокнопки
+        q.options.forEach((opt, idx) => {
+            const optionDiv = document.createElement('div');
+            optionDiv.className = 'option';
+            const radio = document.createElement('input');
+            radio.type = 'radio';
+            radio.name = 'questionOption';
+            radio.value = idx;
+            radio.id = `opt_${idx}`;
+            // если уже был выбран ответ для этого вопроса — ставим checked
+            if (userAnswers[currentIndex] === idx) {
+                radio.checked = true;
+            }
+            radio.addEventListener('change', (e) => {
+                if (e.target.checked) {
+                    userAnswers[currentIndex] = idx;
+                    updateLiveStatus();
+                    // автоматически не переключаем страницу, но кнопка next будет активна
+                    checkNextButtonState();
+                }
+            });
+            const label = document.createElement('label');
+            label.htmlFor = `opt_${idx}`;
+            label.innerText = opt;
+            optionDiv.appendChild(radio);
+            optionDiv.appendChild(label);
+            optionsContainer.appendChild(optionDiv);
+        });
+        // обновить состояние кнопки "Далее"
+        checkNextButtonState();
+        questionCounterSpan.innerText = `Вопрос ${currentIndex+1} / ${QUESTIONS.length}`;
+    }
+
+    // проверяем, можно ли активировать кнопку Далее/Завершить
+    function checkNextButtonState() {
+        if (quizFinished) return;
+        const hasAnswer = userAnswers[currentIndex] !== null;
+        nextBtn.disabled = !hasAnswer;
+        // меняем текст кнопки если последний вопрос
+        if (currentIndex === QUESTIONS.length - 1) {
+            nextBtn.innerText = '✅ Завершить тест';
+        } else {
+            nextBtn.innerText = '➡ Далее';
+        }
+    }
+
+    // переход к следующему вопросу или завершение
+    function handleNext() {
+        if (quizFinished) return;
+        // проверка, выбран ли ответ для текущего
+        if (userAnswers[currentIndex] === null) {
+            alert('Пожалуйста, выбери вариант ответа!');
+            return;
+        }
+
+        if (currentIndex === QUESTIONS.length - 1) {
+            // завершить тест
+            finishTest();
+        } else {
+            // перейти к следующему
+            currentIndex++;
+            renderCurrentQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
+
+    // завершение теста: подсчёт результатов и вывод деталей
+    function finishTest() {
+        quizFinished = true;
+        // подсчёт правильных
+        let correctCount = 0;
+        const mistakes = [];
+        for (let i = 0; i < QUESTIONS.length; i++) {
+            const userChoice = userAnswers[i];
+            const isCorrect = (userChoice !== null && userChoice === QUESTIONS[i].correct);
+            if (isCorrect) correctCount++;
+            else {
+                mistakes.push({
+                    index: i,
+                    questionText: QUESTIONS[i].text,
+                    correctAnswer: QUESTIONS[i].options[QUESTIONS[i].correct],
+                    userAnswer: (userChoice !== null ? QUESTIONS[i].options[userChoice] : 'Нет ответа'),
+                    userChoiceIdx: userChoice
+                });
+            }
+        }
+        const percent = Math.round((correctCount / QUESTIONS.length) * 100);
+        // скрываем основную часть викторины, показываем результат
+        quizBody.classList.add('hide');
+        resultBlock.classList.remove('hide');
+
+        // формируем блок результата
+        const resultArea = resultBlock.querySelector('.result-area');
+        resultArea.innerHTML = `
+            <div class="result-stats">
+                <h2>🏆 Результат ВПР 🏆</h2>
+                <p style="font-size: 2.2rem; margin: 15px 0;">${correctCount} / ${QUESTIONS.length}</p>
+                <p style="font-size: 1.3rem;">${percent}% правильных ответов</p>
+                <p style="margin-top: 12px;">${percent >= 70 ? '🎉 Молодец! Грамматика на отлично! 🎉' : (percent >= 50 ? '📘 Хорошо, но стоит повторить правила 📘' : '📖 Нужно ещё потренироваться! Повтори темы 📖')}</p>
+            </div>
+            <div style="margin-top: 20px;">
+                <h3>📝 Разбор ошибок (${mistakes.length} ошибок)</h3>
+                ${mistakes.length === 0 ? '<p style="background:#e0f2e9; padding:15px; border-radius:28px;">✨ Отлично! Ни одной ошибки. Ты готов к ВПР! ✨</p>' : ''}
+                ${mistakes.map(m => `
+                    <div class="mistake-item">
+                        <div class="mistake-question">❓ ${m.questionText}</div>
+                        <div class="mistake-detail">🔹 Твой ответ: ${m.userAnswer === 'Нет ответа' ? '<i>не выбран</i>' : m.userAnswer}</div>
+                        <div class="mistake-detail">✅ Правильный ответ: ${m.correctAnswer}</div>
+                    </div>
+                `).join('')}
+            </div>
+            <button class="btn btn-primary restart-btn" id="restartTestBtn">🔄 Пройти тест заново</button>
+        `;
+        const restartBtnElem = document.getElementById('restartTestBtn');
+        if (restartBtnElem) {
+            restartBtnElem.addEventListener('click', () => {
+                resetFullTest();
+            });
+        }
+    }
+
+    // полный сброс теста
+    function resetFullTest() {
+        // сброс данных
+        currentIndex = 0;
+        userAnswers = new Array(QUESTIONS.length).fill(null);
+        quizFinished = false;
+        // показать викторину, скрыть результат
+        quizBody.classList.remove('hide');
+        resultBlock.classList.add('hide');
+        // перерендер
+        renderCurrentQuestion();
+        updateLiveStatus();
+        // активируем кнопку next (проверка состояния)
+        checkNextButtonState();
+        // прокрутка вверх
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // сброс с кнопки "Сбросить тест"
+    function handleReset() {
+        if (confirm('Сбросить все ответы и начать сначала?')) {
+            resetFullTest();
+        }
+    }
+
+    // инициализация, старт
+    function init() {
+        renderCurrentQuestion();
+        updateLiveStatus();
+        nextBtn.addEventListener('click', handleNext);
+        resetBtn.addEventListener('click', handleReset);
+    }
+
+    init();
+</script>
+</body>
+</html>
